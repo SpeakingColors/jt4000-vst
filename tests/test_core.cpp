@@ -59,8 +59,11 @@ int main(int argc, char** argv)
         for (auto& er : real.errors) std::printf("map error: %s\n", er.c_str());
         CHECK(real.errors.empty());
         int hw = 0, usable = 0; for (auto& p : real.params) { hw += p.hwVerified; usable += p.kind != Kind::Pair; }
-        // untested data must stay marked untested; the disputed OSC2 Wave CC (22 vs 25) must not be sent
-        for (auto& p : real.params) { CHECK(!p.hwVerified); CHECK(!(p.kind == Kind::CC && (p.a == 22 || p.a == 25))); }
+        // untested data must stay marked untested; CC 22 (a community guess for OSC2 Wave) and CC 28 (the guide prints LFO1 Amount for both 28 and 70) must not be sent
+        for (auto& p : real.params) { CHECK(!p.hwVerified); CHECK(!(p.kind == Kind::CC && (p.a == 22 || p.a == 28))); }
+        // every CC the Quick Start Guide lists with an unambiguous function is present
+        for (int cc : {1, 5, 24, 25, 70, 71, 72, 73, 74, 81, 82, 83, 84, 85, 86, 87, 88, 95, 96, 111, 112, 113, 114, 115, 116})
+        { bool found = false; for (auto& p : real.params) found |= (p.kind == Kind::CC && p.a == cc); CHECK(found); }
         std::printf("map: %zu entries, %d usable, %d verified on hardware\n", real.params.size(), usable, hw);
         for (auto& p : real.params) if (p.kind != Kind::Pair)
         { Decoder dd(real.params); std::optional<Event> last; for (auto& msg : encode(p, 1, p.defV)) last = dd.feedCC(msg.d1, msg.d2); CHECK(last && real.params[size_t(last->paramIndex)].id == p.id); }

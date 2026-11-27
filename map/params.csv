@@ -16,8 +16,16 @@ cc_70,LFO1,Amount,cc,70,0,0,127,0,assumed,0
 cc_72,LFO1,Rate,cc,72,0,0,127,0,assumed,0
 cc_55,LFO2,Wave,cc,55,0,0,127,0,assumed,0
 cc_73,LFO2,Rate,cc,73,0,0,127,0,assumed,0
-cc_28,LFO2,Amount,cc,28,0,0,127,0,assumed,0
 cc_1,Mod,Mod wheel,cc,1,0,0,127,0,assumed,0
 cc_95,Mod,Ring mod amount,cc,95,0,0,127,0,assumed,0
 cc_96,Mod,Ring mod on/off,cc,96,0,0,127,0,assumed,0
 cc_5,General,Portamento time,cc,5,0,0,127,0,assumed,0
+cc_25,Osc,OSC2 Wave,cc,25,0,0,127,0,assumed,0
+cc_81,VCA envelope,VCA EG Attack,cc,81,0,0,127,0,assumed,0
+cc_82,VCA envelope,VCA EG Decay,cc,82,0,0,127,0,assumed,0
+cc_83,VCA envelope,VCA EG Sustain,cc,83,0,0,127,0,assumed,0
+cc_84,VCA envelope,VCA EG Release,cc,84,0,0,127,0,assumed,0
+cc_85,VCF envelope,VCF EG Attack,cc,85,0,0,127,0,assumed,0
+cc_86,VCF envelope,VCF EG Decay,cc,86,0,0,127,0,assumed,0
+cc_87,VCF envelope,VCF EG Sustain,cc,87,0,0,127,0,assumed,0
+cc_88,VCF envelope,VCF EG Release,cc,88,0,0,127,0,assumed,0
