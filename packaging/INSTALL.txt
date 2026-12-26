@@ -14,17 +14,15 @@ macOS
   The installer is not notarized: if macOS blocks it, open System Settings > Privacy & Security and choose "Open Anyway".
   Remove: open "Uninstall JT-4000 Controller" in the Applications folder.
 
-Linux, DAW installed as a Flatpak (for example Bitwig, Reaper or Ardour from Flathub)
-  1. Your DAW should use the org.freedesktop.Platform 25.08 runtime (check with: flatpak info <DAW id>, Runtime line).
-  2. Install the file from the linux folder:
-       flatpak install --user linux/JT4000Controller-flatpak-25.08.flatpak
-  3. Restart the DAW and rescan plugins.
-  Remove: flatpak uninstall --user org.freedesktop.LinuxAudio.Plugins.JT4000Controller   (removes the plugin completely)
-
-Linux, DAW installed natively
-  Extract linux/JT4000Controller-linux-vst3.tar.gz into ~/.vst3  (create the folder if needed), then rescan plugins.
-  Remove: delete the "JT-4000 Controller.vst3" folder from ~/.vst3.
-
+Linux
+  Extract this zip, open the linux folder and double click JT4000Controller-Setup, then click Install.
+  It puts the VST3 where your DAW looks for it (also for a DAW installed as a Flatpak, like Bitwig on Bazzite),
+  adds the app to your application menu and needs no password and no internet.
+  If your file manager asks whether to run it, say yes (KDE: "Execute" or "Continue").
+  Update: double click the newer JT4000Controller-Setup. Or use Studio 87 Gear Updater, which does it for you.
+  Remove: open JT4000Controller-Setup again and click Remove, or right click JT-4000 Controller in the application menu > Remove JT-4000 Controller.
+  The two other files in the linux folder are for Studio 87 Gear Updater and for people who prefer to install by hand:
+  JT4000Controller-linux-vst3.tar.gz (goes in ~/.vst3) and JT4000Controller-flatpak-25.08.flatpak (flatpak install --user FILE).
 
 Settings: this plugin has no preset files. Its values are saved inside your DAW project.
 Manual: JT4000Controller-manual.pdf (what every control does, and the honest status of the MIDI map).
