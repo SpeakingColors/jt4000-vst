@@ -24,10 +24,11 @@ if(EXISTS ${CMAKE_SOURCE_DIR}/third_party/JUCE/CMakeLists.txt)
         PLUGIN_CODE Jt01
         FORMATS VST3 Standalone
         PRODUCT_NAME "JT-4000 Controller"
-        IS_MIDI_EFFECT TRUE
+        IS_SYNTH TRUE          # an instrument, like the other controllers: DAWs hide or refuse a plugin without any sound output
+        IS_MIDI_EFFECT FALSE
         NEEDS_MIDI_INPUT TRUE
         NEEDS_MIDI_OUTPUT TRUE
-        VST3_CATEGORIES Tools
+        VST3_CATEGORIES Instrument External
         COPY_PLUGIN_AFTER_BUILD FALSE)
     target_sources(JT4000Controller PRIVATE src/Plugin.cpp)
     target_include_directories(JT4000Controller PRIVATE src)

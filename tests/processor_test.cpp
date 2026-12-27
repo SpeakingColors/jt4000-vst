@@ -32,7 +32,8 @@ int main()
     juce::ScopedJuceInitialiser_GUI init;
     std::unique_ptr<juce::AudioProcessor> p(createPluginFilter());
     p->prepareToPlay(48000, 512);
-    CHECK(p->getParameters().size() == 23);   // 22 map entries + MIDI channel
+    CHECK(p->getParameters().size() == 31);   // 30 map entries + MIDI channel
+    CHECK(! p->isMidiEffect() && p->getTotalNumInputChannels() == 0 && p->getTotalNumOutputChannels() == 2);   // an instrument, so every DAW lists it
 
     // 1. device to plugin: CC 74 moves "cc_74", and is NOT sent back out
     auto o = run(*p, cc(1, 74, 100)); CHECK(! hasCC(o, 74));
@@ -51,7 +52,7 @@ int main()
     ch->setValueNotifyingHost(ch->convertTo0to1(1)); pump(100);
 
     // 4. every mapped CC arrives and leaves
-    for (int n : { 24, 113, 115, 111, 114, 116, 112, 29, 71, 47, 56, 54, 70, 72, 55, 73, 28, 1, 95, 96, 5 })
+    for (int n : { 24, 113, 115, 111, 114, 116, 112, 29, 71, 47, 56, 54, 70, 72, 55, 73, 25, 81, 88, 1, 95, 96, 5 })
     { run(*p, cc(1, n, 33)); pump(60); auto* q = find(*p, "cc_" + juce::String(n)); CHECK(q && juce::roundToInt(q->convertFrom0to1(q->getValue())) == 33); }
 
     // 5. other MIDI passes through, unknown CCs pass through

@@ -3,7 +3,7 @@ JT-4000 Controller sends and receives the MIDI messages (CC and NRPN) of the Beh
 
 # Quick start
 - On the Behringer JT-4000 MICRO, turn on MIDI CC receive and transmit (and NRPN where the device has the option).
-- Insert the plugin on a MIDI track whose output goes to the Behringer JT-4000 MICRO, and send the track's MIDI to the device. Set the plugin's MIDI channel to the one the device listens on.
+- Load the plugin on an instrument track (it is listed with the instruments; its own sound output is silent, the sound comes from the hardware). Send the track's MIDI to the Behringer JT-4000 MICRO. Set the plugin's MIDI channel to the one the device listens on.
 - Drag a knob (or use the mouse wheel): the matching message is sent to the device. Turn a knob on the device: the knob moves in the plugin.
 - Click a knob to select it. The display shows its name, value and CC number. VALUE - and VALUE + change the selected knob by 8.
 - Send all sends every value to the device at once. MIDI channel sets the channel used for sending.
@@ -19,7 +19,7 @@ JT-4000 Controller sends and receives the MIDI messages (CC and NRPN) of the Beh
 
 # Honest status
 - The map has 30 entries (Osc, VCA and VCF envelopes, Filter, LFO1, LFO2, Mod, General). 25 come from the CC table of the Behringer Quick Start Guide; 5 come from a community CC list (midi.guide) and are marked as such. CC 28 is not sent because the guide copies disagree about it. Nothing is tested on the real synth.
-- None of the 22 controls has been tested on the real device. Every knob tooltip says "not tested on hardware yet". A range that the documentation does not print is assumed to be 0 to 127 and is marked that way.
+- None of the 30 controls has been tested on the real device. Every knob tooltip says "not tested on hardware yet". A range that the documentation does not print is assumed to be 0 to 127 and is marked that way.
 - No SysEx and no patch librarian yet. Nothing is sent that is not in the map.
 - Incoming messages from the device are consumed by the plugin and never echoed back. At most 16 values are sent per audio block so the device is not flooded.
 
